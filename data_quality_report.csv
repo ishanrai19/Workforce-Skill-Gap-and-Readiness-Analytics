@@ -1,0 +1,12 @@
+Issue,Column(s),Count,Impact,Planned Resolution
+Missing values,ExitDate,1544,"Structural, not an error — only terminated employees have an exit date.",Leave as NaN; add IsActive flag instead of imputing a fake date.
+Missing values,TerminationDescription,1544,"Structural, not an error — only terminated employees have a reason.",Leave as NaN; not used in numeric KPIs.
+Exact duplicate rows,All columns,150,Inflates headcount and every downstream KPI/aggregate.,"Drop duplicates, keep first occurrence."
+Leftover export index column,Unnamed: 0,3150,"No business meaning, will be re-created as duplicate index after dedup anyway.",Drop the column entirely.
+Whitespace in categorical values,Title,9,Breaks groupby/merge — 'Production' and 'Production   ' are treated as different categories.,Strip whitespace on all string columns.
+Whitespace in categorical values,DepartmentType,2115,Breaks groupby/merge — 'Production' and 'Production   ' are treated as different categories.,Strip whitespace on all string columns.
+Inconsistent date formats across columns,StartDate/ExitDate/Training Date vs DOB/Survey Date,5,A single pd.to_datetime() call without explicit format will misparse or silently guess wrong.,Parse each column with its own explicit format string.
+Active status with a populated ExitDate,EmployeeStatus / ExitDate,1039,Contradicts business logic — an active employee shouldn't have an exit date.,"Flag rows; treat EmployeeStatus as source of truth, null out ExitDate for these rows and log the conflict count."
+Training recorded before employee's start date,Training Date / StartDate,303,"Could be legitimate pre-boarding training, or a data entry error — cannot assume either.",Keep the record but add a TrainingBeforeStart flag column for analysts to filter/inspect.
+Outlier scan — Likert scale fields (Rating/Engagement/Satisfaction/WLB),4 columns,0,All values fall within the valid 1-5 range; IQR is not a valid method for bounded ordinal data and would falsely flag legitimate scores of 5 as outliers.,"Use a domain range check (1-5), not IQR, for these fields. No treatment needed."
+Outlier scan — Training Duration & Cost (IQR method),2 columns,0,None found — both fields are within generation-capped ranges.,No outlier treatment needed; documented as a checked-and-clear result.

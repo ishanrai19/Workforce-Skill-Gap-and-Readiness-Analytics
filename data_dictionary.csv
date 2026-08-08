@@ -1,0 +1,40 @@
+Column,Category,DataType,Description / Role in Analysis
+Unnamed: 0,Artifact,int,"Leftover export index — no business meaning, will be dropped."
+FirstName,Identity,str,Employee first name. PII — not used analytically.
+LastName,Identity,str,Employee last name. PII — not used analytically.
+StartDate,Employment,date,Date employee joined. Used to derive Tenure/Experience.
+ExitDate,Employment,date,"Date employee left, if applicable. Structural null for active staff."
+Title,Role,str,Job title. Used to identify leadership/seniority and required skill set.
+Supervisor,Org structure,str,"Employee's manager. Not used in KPIs, useful for org-chart context."
+ADEmail,Identity,str,Work email. PII — not used analytically.
+BusinessUnit,Org structure,str,Business unit code (10 categories). Analytical dimension for filtering.
+EmployeeStatus,Employment,str,Active / Terminated / Leave / Future Start. Key filter dimension.
+EmployeeType,Employment,str,Contract / Full-Time / Part-Time. Analytical dimension.
+PayZone,Compensation,str,Pay zone tier (A/B/C). Contextual dimension.
+EmployeeClassificationType,Employment,str,Temporary / Part-Time / Full-Time classification.
+TerminationType,Employment,str,Voluntary / Involuntary / Retirement / Unk. Relevant only if terminated.
+TerminationDescription,Employment,str,Free-text termination reason. Structural null for active staff.
+DepartmentType,Org structure,str,Department (6 categories) — PRIMARY join key with project-demand data.
+Division,Org structure,str,Sub-division within department. Secondary analytical dimension.
+DOB,Demographic,date,Date of birth. Used to derive Age.
+State,Demographic,str,US state of employment. Contextual/location dimension.
+JobFunctionDescription,Role,str,"Functional role label (e.g. Accounting, Labor)."
+GenderCode,Demographic,str,"Gender. Contextual, used only for fairness/representation checks."
+LocationCode,Location,int,Numeric site/location identifier.
+RaceDesc,Demographic,str,"Race/ethnicity. Contextual, used only for fairness/representation checks."
+MaritalDesc,Demographic,str,Marital status. Not used in core KPIs.
+Performance Score,Performance,str,PIP / Needs Improvement / Fully Meets / Exceeds. Feeds Human-Capital KPIs.
+Current Employee Rating,Performance,int(1-5),Manager rating. Feeds readiness/capability KPIs.
+Employee ID,Identity,int,Unique employee key. PRIMARY key for dedup and joins.
+Survey Date,Engagement,date,Date engagement survey was taken.
+Engagement Score,Engagement,int(1-5),Feeds Motivation Index.
+Satisfaction Score,Engagement,int(1-5),Feeds Motivation Index.
+Work-Life Balance Score,Engagement,int(1-5),Feeds Motivation Index.
+Training Date,Training,date,Date training occurred. Used for lead-time and recency features.
+Training Program Name,Training,str,Skill category trained (5 categories) — used for skill-match logic.
+Training Type,Training,str,Internal / External delivery channel.
+Training Outcome,Training,str,Failed / Incomplete / Completed / Passed. PRIMARY driver of skill-gap flag.
+Location,Training,str,Training delivery location (free text city).
+Trainer,Training,str,Name of trainer. Not used analytically.
+Training Duration(Days),Training,int,Length of training. Feeds Training Investment Index.
+Training Cost,Training,float,Cost of training. Feeds Training Investment Index.
