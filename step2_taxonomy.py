@@ -1,6 +1,7 @@
 import pandas as pd
+from config import STEP1_CLEAN, STEP2_TAXONOMY
 
-df = pd.read_csv('./hr_clean_step1.csv')
+df = pd.read_csv(STEP1_CLEAN)
 
 # ---- 1. Dept -> core required skills (domain skill need) ----
 dept_skill_map = {
@@ -55,5 +56,5 @@ print()
 print('Gap rate by Training Outcome:')
 print(df.groupby('Training Outcome')['SkillGapFlag'].mean().round(3)*100)
 
-df.to_csv('./hr_clean_step2.csv', index=False)
+df.to_csv(STEP2_TAXONOMY, index=False)
 print('saved')

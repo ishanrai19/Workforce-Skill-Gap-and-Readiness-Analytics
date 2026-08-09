@@ -6,8 +6,9 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.metrics import silhouette_score
+from config import STEP3_KPI, STEP4_ML
 
-df = pd.read_csv('./hr_clean_step3.csv')
+df = pd.read_csv(STEP3_KPI)
 
 # ===========================================================
 # PART A: KMeans clustering -> workforce risk segments
@@ -73,6 +74,6 @@ imp = pd.Series(rf.feature_importances_, index=Xc.columns).sort_values(ascending
 print('--- Top 10 feature importances ---')
 print(imp.head(10).round(3))
 
-df.to_csv('./hr_clean_step4_ml.csv', index=False)
+df.to_csv(STEP4_ML, index=False)
 print()
 print('saved hr_clean_step4_ml.csv')

@@ -1,7 +1,8 @@
 import pandas as pd
 import numpy as np
+from config import RAW_DATA, STEP1_CLEAN
 
-df = pd.read_csv('./Cleaned_HR_Data_Analysis_new.csv')
+df = pd.read_csv(RAW_DATA)
 
 # 1. strip whitespace all string cols
 str_cols = df.select_dtypes(include='object').columns
@@ -36,5 +37,5 @@ for c in ['Title','BusinessUnit','DepartmentType','Division','Training Program N
     df[c] = df[c].str.strip()
 
 print(df.shape)
-df.to_csv('./hr_clean_step1.csv', index=False)
+df.to_csv(STEP1_CLEAN, index=False)
 print('saved')

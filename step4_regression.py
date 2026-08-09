@@ -2,8 +2,9 @@ import pandas as pd
 import numpy as np
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
+from config import STEP3_KPI, REGRESSION_RESULTS
 
-df = pd.read_csv('./hr_clean_step3.csv')
+df = pd.read_csv(STEP3_KPI)
 
 # clean col names for formula api (no spaces/parens)
 df = df.rename(columns={
@@ -54,7 +55,7 @@ print()
 print('Pseudo R2:', round(m3.prsquared, 3))
 
 # save model summaries to text file
-with open('./regression_results.txt', 'w') as f:
+with open(REGRESSION_RESULTS, 'w') as f:
     f.write('MODEL 1: Drivers of Performance\n')
     f.write(str(m1.summary()))
     f.write('\n\nMODEL 2: Drivers of Engagement\n')

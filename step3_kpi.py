@@ -1,10 +1,11 @@
 import pandas as pd
 import numpy as np
+from config import STEP2_TAXONOMY, STEP3_KPI, GAP_BY_ROLE
 
-df = pd.read_csv('./hr_clean_step2.csv')
+df = pd.read_csv(STEP2_TAXONOMY)
 
 # ---------------------------------------------------------
-# KPI 1: Skill-Readiness Score (pqer employee, 0-100)
+# KPI 1: Skill-Readiness Score (per employee, 0-100)
 # blend: performance, engagement, skill match, training success
 # ---------------------------------------------------------
 def norm(s):
@@ -80,7 +81,7 @@ print()
 print('--- Dept-level avg Skill Readiness ---')
 print(df.groupby('DepartmentType')['SkillReadinessScore'].mean().round(1).sort_values())
 
-df.to_csv('./hr_clean_step3.csv', index=False)
-grp.to_csv('./capability_gap_by_role.csv', index=False)
+df.to_csv(STEP3_KPI, index=False)
+grp.to_csv(GAP_BY_ROLE, index=False)
 print()
 print('saved: hr_clean_step3.csv, capability_gap_by_role.csv')

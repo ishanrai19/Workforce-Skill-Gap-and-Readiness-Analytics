@@ -1,0 +1,35 @@
+Project_ID,Project_Name,Department_Sponsor,Target_Start_Date,Required_Skill,Target_Proficiency,Headcount_Needed
+PRJ-FUT-001,Enterprise GenAI Knowledge Base,Engineering,2026-12-07,Python,4,6
+PRJ-FUT-001,Enterprise GenAI Knowledge Base,Engineering,2026-12-07,GenAI,4,6
+PRJ-FUT-001,Enterprise GenAI Knowledge Base,Engineering,2026-12-07,AWS,3,6
+PRJ-FUT-001,Enterprise GenAI Knowledge Base,Engineering,2026-12-07,Communication,5,6
+PRJ-FUT-001,Enterprise GenAI Knowledge Base,Engineering,2026-12-07,Vector DBs,5,6
+PRJ-FUT-002,Customer Churn Prediction AI,Data Science,2026-12-17,Python,3,6
+PRJ-FUT-002,Customer Churn Prediction AI,Data Science,2026-12-17,SQL,4,6
+PRJ-FUT-002,Customer Churn Prediction AI,Data Science,2026-12-17,Tableau,4,6
+PRJ-FUT-002,Customer Churn Prediction AI,Data Science,2026-12-17,Machine Learning,5,6
+PRJ-FUT-003,Cloud Infrastructure Modernization,Engineering,2026-12-16,AWS,4,4
+PRJ-FUT-003,Cloud Infrastructure Modernization,Engineering,2026-12-16,Java,3,4
+PRJ-FUT-003,Cloud Infrastructure Modernization,Engineering,2026-12-16,Kubernetes,99,4
+PRJ-FUT-004,Marketing Personalization Engine,Marketing,2026-12-06,SQL,3,3
+PRJ-FUT-004,Marketing Personalization Engine,Marketing,2026-12-06,Power BI,4,3
+PRJ-FUT-004,Marketing Personalization Engine,Marketing,2026-12-06,Python,99,3
+PRJ-FUT-004,Marketing Personalization Engine,Marketing,2026-12-06,gen_ai,4,3
+PRJ-FUT-005,Automated Financial Reporting System,Finance,,Excel,4,5
+PRJ-FUT-005,Automated Financial Reporting System,Finance,2026-12-06,SQL,3,5
+PRJ-FUT-005,Automated Financial Reporting System,Finance,2026-12-06,Power BI,5,5
+PRJ-FUT-006,Next-Gen Mobile App Rollout,Engineering,2027-03-24,gen_ai,3,5
+PRJ-FUT-006,Next-Gen Mobile App Rollout,Engineering,2027-03-24,machine_learning,3,5
+PRJ-FUT-006,Next-Gen Mobile App Rollout,Engineering,2027-03-24,AWS,4,5
+PRJ-FUT-006,Next-Gen Mobile App Rollout,Engineering,2027-03-24,UI/UX,4,5
+PRJ-FUT-007,LLM-based Customer Support Bot,Data Science,2027-02-01,GenAI,3,3
+PRJ-FUT-007,LLM-based Customer Support Bot,Data Science,2027-02-01,Python,5,3
+PRJ-FUT-007,LLM-based Customer Support Bot,Data Science,2027-02-01,Communication,5,3
+PRJ-FUT-007,LLM-based Customer Support Bot,Data Science,2027-02-01,LLMs,5,3
+PRJ-FUT-008,HR Analytics Dashboard,HR,2027-02-14,Power BI,4,7
+PRJ-FUT-008,HR Analytics Dashboard,HR,2027-02-14,Excel,4,7
+PRJ-FUT-008,HR Analytics Dashboard,HR,,SQL,4,7
+PRJ-FUT-009,Supply Chain Optimization AI,Data Science,2026-12-25,Python,3,5
+PRJ-FUT-009,Supply Chain Optimization AI,Data Science,2026-12-25,AWS,4,5
+PRJ-FUT-009,Supply Chain Optimization AI,Data Science,2026-12-25,SQL,5,5
+PRJ-FUT-009,Supply Chain Optimization AI,Data Science,2026-12-25,Machine Learning,5,5

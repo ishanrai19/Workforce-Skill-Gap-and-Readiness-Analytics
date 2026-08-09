@@ -1,13 +1,16 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from pathlib import Path
 
 st.set_page_config(page_title="Workforce Skill Gap Dashboard", layout="wide")
 
+DATA_DIR = Path(__file__).resolve().parent / "data" / "processed"
+
 @st.cache_data
 def load_data():
-    df = pd.read_csv("hr_clean_step4_ml.csv")
-    gap = pd.read_csv("capability_gap_by_role.csv")
+    df = pd.read_csv(DATA_DIR / "hr_clean_step4_ml.csv")
+    gap = pd.read_csv(DATA_DIR / "capability_gap_by_role.csv")
     return df, gap
 
 df, gap = load_data()
