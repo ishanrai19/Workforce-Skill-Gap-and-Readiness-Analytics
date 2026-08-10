@@ -9,10 +9,11 @@ from pathlib import Path
 # Repository root (this file lives in <root>/src/)
 ROOT = Path(__file__).resolve().parent.parent
 
-RAW_DIR       = ROOT / "data" / "raw"
-PROCESSED_DIR = ROOT / "data" / "processed"
+RAW_DIR       = ROOT / "Workforce-Skill-Gap-and-Readiness-Analytics" / "data" / "raw"
+PROCESSED_DIR = ROOT / "Workforce-Skill-Gap-and-Readiness-Analytics" /"data" / "processed"
 FIGURES_DIR   = ROOT / "figures"
 OUTPUTS_DIR   = ROOT / "outputs"
+
 
 # Ensure writable directories exist
 for _d in (PROCESSED_DIR, FIGURES_DIR, OUTPUTS_DIR):
